@@ -1,0 +1,7 @@
+{
+  "name": "Polisia 360",
+  "description": "A professional AI-powered dashboard for text optimization and communication assistance.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

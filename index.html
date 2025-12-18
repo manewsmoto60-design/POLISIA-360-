@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polisia 360</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&display=swap" rel="stylesheet"/>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#135bec",
+              "primary-hover": "#104bc6",
+              "primary-dark": "#0e4ac2",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+              "card-dark": "#192233",
+              "card-lighter": "#232f48",
+              "surface-dark": "#192233",
+              "surface-light": "#ffffff",
+              "border-dark": "#2d3748",
+              "border-light": "#e2e8f0",
+              "text-secondary": "#92a4c9",
+              "text-secondary-dark": "#92a4c9",
+              "text-secondary-light": "#64748b",
+              "text-muted": "#92a4c9",
+              
+              // Polisia Design Specific Colors
+              "pd-primary": "#ee2b2b",
+              "pd-primary-hover": "#c91b1b",
+              "pd-secondary": "#fbbf24",
+              "pd-bg-light": "#f8f6f6",
+              "pd-bg-dark": "#221010",
+              "pd-surface-dark": "#2d1515",
+              "pd-border-dark": "#4a2525",
+              "pd-border-light": "#e5e7eb",
+
+              // Polisia Brand Colors (Used in Translation & Transcription)
+              "polisia-red": "#E30613",
+              "polisia-yellow": "#FDB913",
+              "polisia-blue": "#0052CC",
+              
+              // Editorial Studio Accents
+              "accent-yellow": "#fbbf24",
+              "accent-red": "#ef4444",
+              "accent-green": "#10b981",
+
+              // Prompt Generator Specific
+              "polisia-yellow-prompt": "#FFD600",
+              "polisia-red-prompt": "#FF3B30",
+
+              // Professional Letters Specific
+              "pl-primary": "#196ee6",
+              "pl-primary-hover": "#155bc2",
+              "pl-background-light": "#f6f7f8",
+              "pl-background-dark": "#111821",
+              "pl-surface-light": "#ffffff",
+              "pl-surface-dark": "#1e293b",
+              "pl-text-main": "#0e131b",
+              "pl-text-light": "#4e6d97",
+              "pl-border-light": "#e7ecf3",
+              "pl-border-dark": "#334155",
+
+              // Quote Bank Specific
+              "qb-primary": "#196ee6",
+              "qb-primary-dark": "#135abc",
+              "qb-accent-yellow": "#ffcc00",
+              "qb-accent-red": "#e61919",
+              "qb-background-light": "#f6f7f8",
+              "qb-background-dark": "#111821",
+              "qb-surface-light": "#ffffff",
+              "qb-surface-dark": "#1e293b",
+              "qb-text-main-light": "#0e131b",
+              "qb-text-main-dark": "#f8fafc",
+              "qb-text-sub-light": "#4e6d97",
+              "qb-text-sub-dark": "#94a3b8",
+              "qb-border-light": "#e7ecf3",
+              "qb-border-dark": "#334155",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+              "pd-display": ["Space Grotesk", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+              "jakarta": ["Plus Jakarta Sans", "sans-serif"],
+              "public": ["Public Sans", "sans-serif"],
+              "newsreader": ["Newsreader", "serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            keyframes: {
+                shimmer: {
+                    '0%': { transform: 'translateX(-100%)' },
+                    '100%': { transform: 'translateX(100%)' },
+                },
+                selectionBounce: {
+                    '0%, 100%': { transform: 'scale(1.1) rotate(3deg)' },
+                    '50%': { transform: 'scale(1.2) rotate(-3deg)' }
+                },
+                glowPulse: {
+                    '0%, 100%': { boxShadow: '0 0 15px rgba(19, 91, 236, 0.2), 0 0 30px rgba(19, 91, 236, 0.1)' },
+                    '50%': { boxShadow: '0 0 25px rgba(19, 91, 236, 0.4), 0 0 50px rgba(19, 91, 236, 0.2)' }
+                },
+                iconPop: {
+                    '0%': { transform: 'scale(0.8) translateY(10px)', opacity: '0' },
+                    '60%': { transform: 'scale(1.1) translateY(-2px)' },
+                    '100%': { transform: 'scale(1) translateY(0)', opacity: '1' }
+                }
+            },
+            animation: {
+                'selection-bounce': 'selectionBounce 0.4s ease-in-out',
+                'glow-pulse': 'glowPulse 2s infinite ease-in-out',
+                'icon-pop': 'iconPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards'
+            }
+          },
+        },
+      };
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+  }
+}
+</script>
+<style>
+    .tool-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tool-card:hover {
+        transform: translateY(-4px);
+    }
+    /* Custom scrollbar for dark mode panels in Polisia Design */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(238, 43, 43, 0.3);
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(238, 43, 43, 0.6);
+    }
+    /* Hide scrollbar for Chrome, Safari and Opera in language selector */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+    
+    .material-symbols-filled {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+</style>
+</head>
+  <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+    <div id="root"></div>
+  </body>
+</html>
